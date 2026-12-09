@@ -1,0 +1,5 @@
+sphinx>=8,<9
+furo>=2024.8.6
+myst-parser>=4
+sphinx-copybutton>=0.5.2
+autodoc-pydantic>=2.2
