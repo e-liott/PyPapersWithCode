@@ -35,6 +35,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/e-liott/PyPapersWithCode"
+Documentation = "https://pypaperswithcode.readthedocs.io/"
 Repository = "https://github.com/e-liott/PyPapersWithCode"
 Issues = "https://github.com/e-liott/PyPapersWithCode/issues"
 Changelog = "https://github.com/e-liott/PyPapersWithCode/blob/main/CHANGELOG.md"
