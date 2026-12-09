@@ -93,16 +93,19 @@ class ResponseCache:
     """
 
     def __init__(self, max_entries: int = 256) -> None:
+        """Keep at most ``max_entries`` responses, evicting the least recently used."""
         self.max_entries = max_entries
         self._data: OrderedDict[str, _CacheEntry] = OrderedDict()
 
     def get(self, key: str) -> _CacheEntry | None:
+        """The entry stored under ``key`` (fresh or stale), or ``None``."""
         entry = self._data.get(key)
         if entry is not None:
             self._data.move_to_end(key)
         return entry
 
     def store(self, key: str, response: httpx.Response) -> None:
+        """Store ``response`` if its headers allow caching (``max-age`` or ``ETag``)."""
         freshness = _freshness(response.headers)
         if freshness is None:
             return
@@ -125,6 +128,7 @@ class ResponseCache:
         return entry.response
 
     def clear(self) -> None:
+        """Drop every cached response."""
         self._data.clear()
 
 
@@ -146,4 +150,5 @@ def _freshness(headers: httpx.Headers) -> tuple[str | None, int] | None:
 
 
 def cache_key(path: str, params: list[tuple[str, str]]) -> str:
+    """Cache key of a request: its path with the encoded query string."""
     return str(httpx.URL(path, params=params))

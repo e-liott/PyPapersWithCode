@@ -53,6 +53,8 @@ class Page(_Model, Generic[T]):
 
 
 class AuthorLink(_Model):
+    """An author of a paper, with their catalog ID and Hugging Face profile when known."""
+
     id: str | None = None
     name: str
     hf_username: str | None = None
@@ -60,18 +62,24 @@ class AuthorLink(_Model):
 
 
 class AppliedAuthorFilter(_Model):
+    """The author an author filter resolved to, as echoed in ``applied_filters``."""
+
     id: str
     name: str
     hf_username: str | None = None
 
 
 class TaskSummary(_Model):
+    """Compact task reference embedded in papers and feeds."""
+
     id: str
     name: str
     slug: str | None = None
 
 
 class MethodSummary(_Model):
+    """A method (architecture, technique...) used or introduced by a paper."""
+
     id: str
     name: str
     slug: str | None = None
@@ -83,6 +91,8 @@ class MethodSummary(_Model):
 
 
 class BenchmarkSummary(_Model):
+    """A benchmark dataset introduced by a paper."""
+
     id: str
     name: str
     slug: str | None = None
@@ -91,12 +101,16 @@ class BenchmarkSummary(_Model):
 
 
 class FrameworkSummary(_Model):
+    """A software framework introduced by a paper."""
+
     id: str
     slug: str
     name: str
 
 
 class OrganizationSummary(_Model):
+    """An organization (lab, company, university) affiliated with a paper."""
+
     id: str
     name: str
     slug: str
@@ -106,6 +120,8 @@ class OrganizationSummary(_Model):
 
 
 class LeaderboardRankSummary(_Model):
+    """A paper's best rank on one leaderboard."""
+
     evaluation_id: str
     dataset_name: str
     dataset_slug: str | None = None
@@ -115,6 +131,8 @@ class LeaderboardRankSummary(_Model):
 
 
 class RelatedPaperSummary(_Model):
+    """A predecessor or successor of a paper."""
+
     id: str
     title: str
     arxiv_id: str | None = None
@@ -125,6 +143,8 @@ class RelatedPaperSummary(_Model):
 
 
 class Repository(_Model):
+    """A code repository linked to a paper."""
+
     id: str
     url: str
     owner: str | None = None
@@ -139,6 +159,8 @@ class Repository(_Model):
 
 
 class ProjectPage(_Model):
+    """A project page linked to a paper."""
+
     id: str
     url: str
     is_official: bool = False
@@ -148,6 +170,8 @@ class ProjectPage(_Model):
 
 
 class HfArtifactSummary(_Model):
+    """Counts of Hugging Face models, datasets and Spaces linked to a paper."""
+
     model_count: int = 0
     dataset_count: int = 0
     space_count: int = 0
@@ -157,12 +181,16 @@ class HfArtifactSummary(_Model):
 
 
 class LinkedHfArtifacts(_Model):
+    """IDs of the Hugging Face models, datasets and Spaces linked to a paper."""
+
     models: list[str] = Field(default_factory=list)
     datasets: list[str] = Field(default_factory=list)
     spaces: list[str] = Field(default_factory=list)
 
 
 class XThread(_Model):
+    """A post on X (Twitter) discussing a paper."""
+
     url: str
     tweet_id: str
     author_name: str
@@ -179,6 +207,8 @@ class XThread(_Model):
 
 
 class AbstractMentionPreview(_Model):
+    """Hover preview of an entity mentioned in an abstract."""
+
     name: str
     description: str | None = None
     image_url: str | None = None
@@ -187,6 +217,8 @@ class AbstractMentionPreview(_Model):
 
 
 class AbstractMention(_Model):
+    """An entity (task, method, dataset...) mentioned in an abstract, with its character span."""
+
     start: int
     end: int
     surface: str
@@ -281,6 +313,8 @@ class Paper(PaperSummary):
 
 
 class PaperFeedScope(_Model):
+    """Context of a ``/papers/`` feed scoped to a repository or framework."""
+
     kind: str
     repository: str | None = None
     framework_slug: str | None = None
@@ -292,10 +326,14 @@ class PaperFeedScope(_Model):
 
 
 class PaperPage(Page[Paper]):
+    """A page of :class:`Paper` from ``/papers/``, with the feed ``scope`` if any."""
+
     scope: PaperFeedScope | None = None
 
 
 class TrendingRepository(_Model):
+    """The GitHub repository behind a trending paper."""
+
     id: str
     url: str
     owner: str | None = None
@@ -304,12 +342,16 @@ class TrendingRepository(_Model):
 
 
 class TrendingScore(_Model):
+    """GitHub star velocity used to rank trending papers."""
+
     velocity_24h: float
     trending_score: float
     stars_gained_24h: int
 
 
 class TrendingTask(_Model):
+    """Task reference embedded in a trending paper."""
+
     name: str
     slug: str | None = None
 
@@ -337,6 +379,8 @@ class TrendingPaper(_Model):
 
 
 class PublicPaperLink(_Model):
+    """A place where a paper can be read (arXiv, publisher, Hugging Face...)."""
+
     label: str
     url: str
     kind: str
@@ -383,6 +427,8 @@ class PaperText(_Model):
 
 
 class Task(_Model):
+    """A research task (e.g. image classification), from ``/tasks/``."""
+
     id: str
     name: str
     description: str | None = None
@@ -407,6 +453,8 @@ class Task(_Model):
 
 
 class DatasetLeaderboardSummary(_Model):
+    """Best result on a dataset for one task (top of its leaderboard)."""
+
     task_id: str
     task_slug: str | None = None
     metric: str
@@ -416,6 +464,8 @@ class DatasetLeaderboardSummary(_Model):
 
 
 class IntroducingPaper(_Model):
+    """The paper that introduced a dataset."""
+
     id: str
     arxiv_id: str | None = None
     title: str
@@ -423,6 +473,8 @@ class IntroducingPaper(_Model):
 
 
 class Dataset(_Model):
+    """A dataset / benchmark, from ``/datasets/``."""
+
     id: str
     name: str
     slug: str | None = None
@@ -465,6 +517,8 @@ class Dataset(_Model):
 
 
 class LeaderboardMetric(_Model):
+    """A metric of a (dataset, task) leaderboard and its direction."""
+
     metric_id: str
     metric_name: str
     metric_direction: Literal["higher_is_better", "lower_is_better"] | str | None = None
@@ -472,6 +526,7 @@ class LeaderboardMetric(_Model):
 
     @property
     def higher_is_better(self) -> bool | None:
+        """``True``/``False`` from ``metric_direction``, ``None`` when unknown."""
         if self.metric_direction == "higher_is_better":
             return True
         if self.metric_direction == "lower_is_better":
@@ -480,6 +535,8 @@ class LeaderboardMetric(_Model):
 
 
 class LeaderboardMetrics(_Model):
+    """Metrics of a (dataset, task) leaderboard, from ``/datasets/{id}/tasks/{id}/metrics``."""
+
     task_id: str
     dataset_id: str
     task_name: str
@@ -534,6 +591,8 @@ class Evaluation(_Model):
 
 
 class EvaluationPage(Page[Evaluation]):
+    """A page of :class:`Evaluation`, with parameter-count coverage of the results."""
+
     parameter_coverage_known: int | None = None
     parameter_coverage_total: int | None = None
 

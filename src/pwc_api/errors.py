@@ -26,6 +26,7 @@ class APIError(PwCError):
         detail: Any,
         response: httpx.Response | None = None,
     ) -> None:
+        """Build the error from the HTTP ``status_code``, the API ``code`` and ``detail``."""
         self.status_code = status_code
         self.code = code
         self.detail = detail
@@ -70,6 +71,7 @@ class AmbiguousAuthorError(ConflictError):
 
     @property
     def candidates(self) -> list[dict[str, Any]]:
+        """Matching authors (dicts with ``id``, ``name`` and possibly ``hf_username``)."""
         if isinstance(self.detail, dict):
             return list(self.detail.get("candidates") or [])
         return []
@@ -91,6 +93,7 @@ class RateLimitError(APIError):
 
     @property
     def retry_after(self) -> float | None:
+        """Seconds to wait from the ``Retry-After`` header, or ``None`` if absent or invalid."""
         if self.response is None:
             return None
         value = self.response.headers.get("Retry-After")
@@ -105,6 +108,7 @@ class ServerError(APIError):
 
 
 def error_from_response(response: httpx.Response) -> APIError:
+    """Turn a failed ``httpx.Response`` into the matching :class:`APIError` subclass."""
     code: str | None = None
     detail: Any = response.text
     try:
