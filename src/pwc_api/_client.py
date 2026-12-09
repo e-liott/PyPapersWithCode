@@ -168,6 +168,7 @@ class PapersWithCode(_ClientCore):
     # -- lifecycle ---------------------------------------------------------- #
 
     def close(self) -> None:
+        """Close the underlying HTTP client (unless it was passed in as ``http_client``)."""
         if self._owns_http:
             self._http.close()
 
@@ -311,6 +312,7 @@ class AsyncPapersWithCode(_ClientCore):
         )
 
     async def aclose(self) -> None:
+        """Close the underlying HTTP client (unless it was passed in as ``http_client``)."""
         if self._owns_http:
             await self._http.aclose()
 
@@ -383,6 +385,7 @@ class AsyncPapersWithCode(_ClientCore):
             offset, version = chunk.next_offset, chunk.content_version
 
     async def health(self) -> dict[str, Any]:
+        """``GET /health`` (outside ``/api/v1``). ``status`` should be ``"healthy"``."""
         root = str(httpx.URL(self.base_url).copy_with(path="/health"))
         response = await self._send("GET", root, None, {})
         if not response.is_success:
@@ -397,6 +400,12 @@ class AsyncPapersWithCode(_ClientCore):
         metric: str | None = None,
         max_items: int | None = 100,
     ) -> list[Evaluation]:
+        """Evaluations of a (dataset, task) leaderboard, best first.
+
+        ``dataset`` and ``task`` may be slugs or IDs. With ``metric``, rows are
+        sorted on that metric using its direction (higher/lower is better);
+        otherwise the API's ``best_rank`` order is kept.
+        """
         # Sequential on purpose: the API asks clients not to send parallel requests.
         ds = await self.datasets.get(dataset)
         tk = await self.tasks.get(task)

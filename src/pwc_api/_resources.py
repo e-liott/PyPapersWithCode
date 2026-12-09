@@ -234,6 +234,7 @@ class Tasks(_Resource):
         return self._c._request("/tasks/", _locals_to_params(locals()), _task_page.validate_python)
 
     def iter(self, *, max_items: int | None = None, **filters: Any):
+        """Iterate over every task matching ``filters`` (same as :meth:`list`)."""
         return self._c._paginate("/tasks/", filters, _task_page.validate_python, max_items)
 
     def get(self, task_id: str | int):
@@ -271,6 +272,7 @@ class Datasets(_Resource):
         return self._c._request("/datasets/", _locals_to_params(locals()), _dataset_page.validate_python)
 
     def iter(self, *, max_items: int | None = None, **filters: Any):
+        """Iterate over every dataset matching ``filters`` (same as :meth:`list`)."""
         return self._c._paginate("/datasets/", filters, _dataset_page.validate_python, max_items)
 
     def get(
@@ -348,9 +350,11 @@ class Evaluations(_Resource):
         return self._c._request("/evaluations/", _locals_to_params(locals()), EvaluationPage.model_validate)
 
     def iter(self, *, max_items: int | None = None, **filters: Any):
+        """Iterate over every evaluation matching ``filters`` (same as :meth:`list`)."""
         return self._c._paginate("/evaluations/", filters, EvaluationPage.model_validate, max_items)
 
     def get(self, evaluation_id: int | str):
+        """An evaluation by ID → :class:`Evaluation`."""
         return self._c._request(f"/evaluations/{_seg(evaluation_id)}", {}, Evaluation.model_validate)
 
 
