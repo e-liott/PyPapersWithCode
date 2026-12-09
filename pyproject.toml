@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pwc-api"
+dynamic = ["version"]
+description = "Typed Python client (sync & async) for the Papers with Code public API (paperswithcode.co/api/v1)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Eliott" }]
+dependencies = [
+    "httpx>=0.25",
+    "pydantic>=2.5",
+]
+keywords = ["papers with code", "arxiv", "machine learning", "benchmarks", "leaderboards", "api", "client"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/e-liott/pwc-api"
+Repository = "https://github.com/e-liott/pwc-api"
+Issues = "https://github.com/e-liott/pwc-api/issues"
+Changelog = "https://github.com/e-liott/pwc-api/blob/main/CHANGELOG.md"
+"API documentation" = "https://paperswithcode.co/docs/api"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "build>=1.2",
+    "twine>=5",
+]
+
+[tool.hatch.version]
+path = "src/pwc_api/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pwc_api"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pwc_api", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: tests that call the real API (deselect with -m 'not live')"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
