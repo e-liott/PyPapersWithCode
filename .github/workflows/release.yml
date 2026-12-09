@@ -23,7 +23,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - name: Check the tag matches the package version
         run: |
-          version=$(grep -Po '^__version__ = "\K[^"]+' src/pwc_api/__init__.py)
+          version=$(grep -Po '^__version__ = "\K[^"]+' src/paperswithcode/__init__.py)
           if [ "v$version" != "${GITHUB_REF_NAME}" ]; then
             echo "Tag ${GITHUB_REF_NAME} does not match __version__ = $version" >&2
             exit 1

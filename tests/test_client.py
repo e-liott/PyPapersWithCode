@@ -8,8 +8,8 @@ import json
 import httpx
 import pytest
 
-import pwc_api._client as client_mod
-from pwc_api import (
+import paperswithcode._client as client_mod
+from paperswithcode import (
     AmbiguousAuthorError,
     AsyncPapersWithCode,
     NotFoundError,
@@ -17,7 +17,7 @@ from pwc_api import (
     RateLimitError,
     ValidationError,
 )
-from pwc_api._base import encode_params, parse_rate_limit
+from paperswithcode._base import encode_params, parse_rate_limit
 
 PAPER = {
     "id": "755",

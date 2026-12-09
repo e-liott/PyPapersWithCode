@@ -11,7 +11,7 @@ labels: bug
 **How to reproduce**
 
 ```python
-from pwc_api import PapersWithCode
+from paperswithcode import PapersWithCode
 ```
 
 **Environment**: `PyPapersWithCode` version, Python version, OS.

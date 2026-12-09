@@ -51,13 +51,13 @@ dev = [
 ]
 
 [tool.hatch.version]
-path = "src/pwc_api/__init__.py"
+path = "src/paperswithcode/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pwc_api"]
+packages = ["src/paperswithcode"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/pwc_api", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src/paperswithcode", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

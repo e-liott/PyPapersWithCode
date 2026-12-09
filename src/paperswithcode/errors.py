@@ -13,7 +13,7 @@ import httpx
 
 
 class PwCError(Exception):
-    """Base class for every error raised by ``pwc_api``."""
+    """Base class for every error raised by ``paperswithcode``."""
 
 
 class APIError(PwCError):
