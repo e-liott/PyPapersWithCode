@@ -14,6 +14,6 @@ labels: bug
 from pwc_api import PapersWithCode
 ```
 
-**Environment**: `pwc-api` version, Python version, OS.
+**Environment**: `PyPapersWithCode` version, Python version, OS.
 
 > If the problem comes from the API itself (wrong response, persistent 5xx), please also report it at https://github.com/huggingface/paperswithcode/issues

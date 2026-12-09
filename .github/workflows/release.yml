@@ -3,8 +3,8 @@ name: Release
 # Publishes to PyPI when a vX.Y.Z tag is pushed.
 # Uses PyPI "Trusted Publishing": no token to store in GitHub.
 # One-time setup at https://pypi.org/manage/account/publishing/:
-#   PyPI project name : pwc-api
-#   Owner / Repository : e-liott / pwc-api
+#   PyPI project name : PyPapersWithCode
+#   Owner / Repository : e-liott / PyPapersWithCode
 #   Workflow name     : release.yml
 #   Environment name  : pypi
 
@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/pwc-api/
+      url: https://pypi.org/project/PyPapersWithCode/
     permissions:
       id-token: write
     steps:
