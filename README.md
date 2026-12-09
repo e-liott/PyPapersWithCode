@@ -5,12 +5,13 @@
 **A typed Python client, sync and async, for the public [Papers with Code API](https://paperswithcode.co/docs/api).**
 
 [![CI](https://github.com/e-liott/PyPapersWithCode/actions/workflows/ci.yml/badge.svg)](https://github.com/e-liott/PyPapersWithCode/actions/workflows/ci.yml)
+[![Documentation](https://readthedocs.org/projects/pypaperswithcode/badge/?version=latest)](https://pypaperswithcode.readthedocs.io/)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/e-liott/PyPapersWithCode/blob/main/pyproject.toml)
 [![Typed](https://img.shields.io/badge/typing-mypy-2a6db2)](https://mypy-lang.org/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/e-liott/PyPapersWithCode/blob/main/LICENSE)
 
-[Installation](#installation) · [Quick start](#quick-start) · [Endpoints](#endpoints) · [Examples](#examples) · [Errors](#errors) · [Rate limits](#rate-limits-and-caching)
+[Documentation](https://pypaperswithcode.readthedocs.io/) · [Installation](#installation) · [Quick start](#quick-start) · [Endpoints](#endpoints) · [Examples](#examples) · [Errors](#errors) · [Rate limits](#rate-limits-and-caching)
 
 </div>
 
