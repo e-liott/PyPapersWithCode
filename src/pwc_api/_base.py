@@ -16,7 +16,7 @@ import httpx
 from . import __version__
 
 DEFAULT_BASE_URL = "https://paperswithcode.co/api/v1"
-DEFAULT_USER_AGENT = f"pwc-api-python/{__version__}"
+DEFAULT_USER_AGENT = f"PyPapersWithCode/{__version__}"
 DEFAULT_TIMEOUT = 30.0
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}

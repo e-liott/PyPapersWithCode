@@ -17,5 +17,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Typed exceptions mapped from the API's error `code`.
 - `leaderboard()`, `papers.read_all()`, `papers.exists()` and `health()` helpers.
 
-[Unreleased]: https://github.com/e-liott/pwc-api/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/e-liott/pwc-api/releases/tag/v0.1.0
+[Unreleased]: https://github.com/e-liott/PyPapersWithCode/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/e-liott/PyPapersWithCode/releases/tag/v0.1.0

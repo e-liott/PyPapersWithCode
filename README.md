@@ -1,14 +1,14 @@
 <div align="center">
 
-# pwc-api
+# PyPapersWithCode
 
 **A typed Python client, sync and async, for the public [Papers with Code API](https://paperswithcode.co/docs/api).**
 
-[![CI](https://github.com/e-liott/pwc-api/actions/workflows/ci.yml/badge.svg)](https://github.com/e-liott/pwc-api/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/e-liott/pwc-api/blob/main/pyproject.toml)
+[![CI](https://github.com/e-liott/PyPapersWithCode/actions/workflows/ci.yml/badge.svg)](https://github.com/e-liott/PyPapersWithCode/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/e-liott/PyPapersWithCode/blob/main/pyproject.toml)
 [![Typed](https://img.shields.io/badge/typing-mypy-2a6db2)](https://mypy-lang.org/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/e-liott/pwc-api/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/e-liott/PyPapersWithCode/blob/main/LICENSE)
 
 [Installation](#installation) · [Quick start](#quick-start) · [Endpoints](#endpoints) · [Examples](#examples) · [Errors](#errors) · [Rate limits](#rate-limits-and-caching)
 
@@ -33,7 +33,7 @@ The API is in beta, free, anonymous and read-only: **no API key needed**.
 ## Installation
 
 ```bash
-pip install "git+https://github.com/e-liott/pwc-api"
+pip install "git+https://github.com/e-liott/PyPapersWithCode"
 ```
 
 Requires Python ≥ 3.10. Dependencies: [`httpx`](https://www.python-httpx.org/) and
@@ -206,15 +206,15 @@ PapersWithCode(timeout=30, max_retries=5, backoff=2.0, cache=False, user_agent="
 ## Development
 
 ```bash
-git clone https://github.com/e-liott/pwc-api && cd pwc-api
+git clone https://github.com/e-liott/PyPapersWithCode && cd PyPapersWithCode
 pip install -e ".[dev]"
 pytest -m "not live"   # offline tests (httpx.MockTransport)
 pytest -m live         # against the real API
 ```
 
-Contributions are welcome: see [CONTRIBUTING.md](https://github.com/e-liott/pwc-api/blob/main/CONTRIBUTING.md).
+Contributions are welcome: see [CONTRIBUTING.md](https://github.com/e-liott/PyPapersWithCode/blob/main/CONTRIBUTING.md).
 
 ## License
 
-[MIT](https://github.com/e-liott/pwc-api/blob/main/LICENSE).
+[MIT](https://github.com/e-liott/PyPapersWithCode/blob/main/LICENSE).
 This is an independent project, not affiliated with Papers with Code or Hugging Face.

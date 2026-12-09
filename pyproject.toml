@@ -3,7 +3,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pwc-api"
+name = "PyPapersWithCode"
 dynamic = ["version"]
 description = "Typed Python client (sync & async) for the Papers with Code public API (paperswithcode.co/api/v1)"
 readme = "README.md"
@@ -34,10 +34,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/e-liott/pwc-api"
-Repository = "https://github.com/e-liott/pwc-api"
-Issues = "https://github.com/e-liott/pwc-api/issues"
-Changelog = "https://github.com/e-liott/pwc-api/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/e-liott/PyPapersWithCode"
+Repository = "https://github.com/e-liott/PyPapersWithCode"
+Issues = "https://github.com/e-liott/PyPapersWithCode/issues"
+Changelog = "https://github.com/e-liott/PyPapersWithCode/blob/main/CHANGELOG.md"
 "API documentation" = "https://paperswithcode.co/docs/api"
 
 [project.optional-dependencies]
