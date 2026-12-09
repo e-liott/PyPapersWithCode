@@ -298,7 +298,7 @@ class Datasets(_Resource):
     def metrics(self, dataset_id: str | int, task_id: str | int):
         """Metrics of the (dataset, task) leaderboard → :class:`LeaderboardMetrics`.
 
-        Raises :class:`~pwc_api.NotFoundError` if the task has no leaderboard on
+        Raises :class:`~paperswithcode.NotFoundError` if the task has no leaderboard on
         the dataset.
         """
         return self._c._request(

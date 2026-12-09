@@ -13,6 +13,6 @@ Update `CHANGELOG.md` (the `Unreleased` section).
 
 ## Releasing a version
 
-1. Bump `__version__` in `src/pwc_api/__init__.py` and update `CHANGELOG.md`.
+1. Bump `__version__` in `src/paperswithcode/__init__.py` and update `CHANGELOG.md`.
 2. Commit, then tag: `git tag v0.2.0 && git push origin main --tags`.
 3. The `Release` workflow tests, builds, publishes to PyPI and creates the GitHub release.

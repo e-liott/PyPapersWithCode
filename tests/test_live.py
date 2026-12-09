@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from pwc_api import NotFoundError, PapersWithCode
+from paperswithcode import NotFoundError, PapersWithCode
 
 pytestmark = pytest.mark.live
 

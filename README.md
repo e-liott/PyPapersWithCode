@@ -42,7 +42,7 @@ Requires Python ≥ 3.10. Dependencies: [`httpx`](https://www.python-httpx.org/)
 ## Quick start
 
 ```python
-from pwc_api import PapersWithCode
+from paperswithcode import PapersWithCode
 
 with PapersWithCode() as pwc:
     # Search titles, abstracts and arXiv IDs
@@ -146,7 +146,7 @@ page = pwc.papers.list(order_by="citation_count", fields=["id", "title", "citati
 
 ```python
 import asyncio
-from pwc_api import AsyncPapersWithCode
+from paperswithcode import AsyncPapersWithCode
 
 
 async def main():
@@ -162,7 +162,7 @@ asyncio.run(main())
 ## Errors
 
 ```python
-from pwc_api import AmbiguousAuthorError
+from paperswithcode import AmbiguousAuthorError
 
 try:
     pwc.papers.list(author="Wei Wang")

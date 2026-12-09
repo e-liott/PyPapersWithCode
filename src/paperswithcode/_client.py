@@ -133,7 +133,7 @@ class _ClientCore:
 class PapersWithCode(_ClientCore):
     """Synchronous client for the Papers with Code API.
 
-    >>> from pwc_api import PapersWithCode
+    >>> from paperswithcode import PapersWithCode
     >>> with PapersWithCode() as pwc:
     ...     for p in pwc.papers.search("attention is all you need", page_size=3):
     ...         print(p.arxiv_id, p.title)
